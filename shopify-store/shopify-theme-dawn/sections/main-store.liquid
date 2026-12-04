@@ -1,0 +1,62 @@
+<section class="store-hero">
+ <div class="hero-copy"><p class="overline">Small things. Softer days.</p><h1>{{ section.settings.hero_title | escape | newline_to_br }}<br><em>{{ section.settings.hero_accent | escape }}</em></h1><p>{{ section.settings.hero_copy | escape 
+}}</p><a class="dark-button" href="#ritual">Build your ritual <span>↓</span></a><span class="hero-index">01 / 03</span></div>
+ <div class="hero-still-life" aria-label="Sunday Ritual home objects"><div class="still-life-wall"></div><div class="still-life-shelf"></div><div class="vase vase-one"><i></i></div><div class="vase vase-two"><i></i></div><div 
+class="candle"><i></i><span></span></div><div class="book"></div><span class="still-caption">A quieter corner of the day</span></div>
+</section>
+<section class="trust-row"><span>Made in small batches</span><i></i><span>Gentle on your home</span><i></i><span>Made to be kept</span></section>
+<section class="builder" id="ritual" data-box-builder data-variant-id="{{ section.settings.box_product.selected_or_first_available_variant.id }}">
+ <div class="builder-heading"><div><p class="overline">The Sunday box</p><h2>{{ section.settings.box_heading | escape }}<br><em>{{ section.settings.box_accent | escape }}</em></h2></div><p>{{ section.settings.box_description | escape 
+}}</p></div>
+ <div class="steps"><span class="step active"><i>1</i> Choose your pieces</span><span class="step-line"></span><span class="step"><i>2</i> Your box</span></div>
+ <div class="product-grid" aria-label="Choose three products">
+ {%- for block in section.blocks -%}
+ {%- assign product = block.settings.product -%}
+ {%- if product != blank -%}
+ <article class="product-card" data-product="{{ product.title | escape }}" {{ block.shopify_attributes }}>
+ <button class="product-select" type="button" aria-pressed="false" aria-label="Select {{ product.title | escape }}">
+ <span class="product-photo" style="--product-image:url('{{ product.featured_image | image_url: width: 700 }}')">
+ {% if product.featured_image %}<img src="{{ product.featured_image | image_url: width: 700 }}" alt="" loading="lazy" width="700" height="700">{% endif %}
+ <small>{{ block.settings.shelf_label | escape }}</small>
+ </span>
+ <span class="product-info"><span><strong>{{ product.title | escape }}</strong><small>{{ block.settings.short_description | escape }}</small></span><span class="price">{{ product.price | money }}</span></span>
+ <span class="select-note">+ Add to your box</span>
+ </button>
+ </article>
+ {%- endif -%}
+ {%- endfor -%}
+ </div>
+ <div class="builder-footer"><span class="selection-count"><b data-selection-count>0</b> of 3 pieces chosen</span><div><span class="box-price">Your box <b data-box-price>{{ section.settings.box_product.price | money }}</b></span><button 
+class="add-box" type="button" data-add-box disabled>Add your box <span>→</span></button></div></div>
+ <p class="builder-message" aria-live="polite" data-builder-message></p>
+</section>
+<section class="story" id="story"><div class="story-photo" style="--story-image:url('{{ section.settings.story_image | image_url: width: 1400 }}')"><span>{{ section.settings.story_image_caption | escape | newline_to_br }}</span></div><div 
+class="story-copy"><p class="overline">A note from us</p><h2>{{ section.settings.story_title | escape }}<br><em>{{ section.settings.story_accent | escape }}</em></h2><p>{{ section.settings.story_copy | escape }}</p><a class="text-link" 
+href="#footer">A little more about us <span>↗</span></a></div></section>
+<section class="closing-note" id="journal"><span>“</span><p>{{ section.settings.closing_note | escape }}</p><small>THE SUNDAY WAY</small></section>
+{% schema %}
+{
+ "name": "Sunday Ritual home",
+ "settings": [
+ {"type":"text","id":"hero_title","label":"Hero heading","default":"Make a little"},
+ {"type":"text","id":"hero_accent","label":"Hero accent","default":"room."},
+ {"type":"textarea","id":"hero_copy","label":"Hero copy","default":"Thoughtful objects for the spaces where you come back to yourself."},
+ {"type":"product","id":"box_product","label":"Sunday box product"},
+ {"type":"text","id":"box_heading","label":"Box heading","default":"Three things."},
+ {"type":"text","id":"box_accent","label":"Box heading accent","default":"One good ritual."},
+ {"type":"textarea","id":"box_description","label":"Box description","default":"Pick one from each shelf. We’ll bring them together in a ready-to-gift box."},
+ {"type":"image_picker","id":"story_image","label":"Story image"},
+ {"type":"text","id":"story_image_caption","label":"Story image caption","default":"Made slowly,\nused every day."},
+ {"type":"text","id":"story_title","label":"Story heading","default":"Less, but"},
+ {"type":"text","id":"story_accent","label":"Story heading accent","default":"more meaning."},
+ {"type":"textarea","id":"story_copy","label":"Story copy","default":"Sunday Ritual began with a simple thought: our everyday things should make the everyday feel better. We work with small makers, choose materials carefully and make pieces
+ that are as lovely to live with as they are to give."},
+ {"type":"text","id":"closing_note","label":"Closing note","default":"Leave the day a little softer than you found it."}
+ ],
+ "blocks": [
+ {"type":"piece","name":"Box piece","limit":3,"settings":[{"type":"product","id":"product","label":"Product"},{"type":"text","id":"short_description","label":"Short description","default":"Made for the everyday"},{"type":"text","id":
+"shelf_label","label":"Shelf label","default":"SUNDAY / 01"}]}
+ ],
+ "presets": [{"name":"Sunday Ritual home","blocks":[{"type":"piece"},{"type":"piece"},{"type":"piece"}]}]
+}
+{% endschema %}

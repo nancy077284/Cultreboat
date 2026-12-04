@@ -1,0 +1,33 @@
+{
+ "sections": {
+ "sunday_ritual": {
+ "type": "main-store",
+ "blocks": {
+ "dawn_candle": {
+ "type": "piece",
+ "settings": {
+ "short_description": "Hinoki · bergamot · 180 g",
+ "shelf_label": "DAWN / 01"
+ }
+ },
+ "cloud_mug": {
+ "type": "piece",
+ "settings": {
+ "short_description": "Hand-thrown stoneware · 280 ml",
+ "shelf_label": "STILL / 02"
+ }
+ },
+ "plant_mister": {
+ "type": "piece",
+ "settings": {
+ "short_description": "Amber glass · 250 ml",
+ "shelf_label": "GROW / 03"
+ }
+ }
+ },
+ "block_order": ["dawn_candle", "cloud_mug", "plant_mister"],
+ "settings": {}
+ }
+ },
+ "order": ["sunday_ritual"]
+}
