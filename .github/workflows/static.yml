@@ -24,9 +24,6 @@ concurrency:
 jobs:
   # Single deploy job since we're just deploying
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout respository
@@ -39,9 +36,5 @@ jobs:
           # Upload entire repository
           path: ./cultreboat-website
       - name: Deploy to GitHub Pages
-        id: deployment
         uses: actions/deploy-pages@v4
           
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
